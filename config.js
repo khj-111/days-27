@@ -1,9 +1,9 @@
 /* Public project settings. Auth and data access still require the Supabase setup. */
 window.DIARY_CONFIG = {
-  url: 'https://aujvpcpjpgxghxmsheur.supabase.co',
-  key: 'sb_publishable_tsRGYVsy3Ed8LD5jSw2o8A_jqQLho3y',
+  url: 'https://sapvjwnqyvuhefwfqzkk.supabase.co',
+  key: 'sb_publishable_FB8NXSOMy98X9R8G_KyoVw_FuE92Ond',
   // Empty uses the current HTTP(S) app address; register that address in Supabase Auth.
   siteUrl: '',
   bucket: 'days27_private',
-  appName: '애본의 보라 다이어리'
+  appName: '한준 다이어리'
 };
