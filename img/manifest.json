@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-10",
+  "method": "OpenAI built-in image generation; original full-size PNG assets copied without post-processing",
+  "assets": [
+    {
+      "id": "happy",
+      "path": "img/stickers/happy.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1018582,
+      "sha256": "2da52b67b4b9205e276b7e22b526a622e93b236bad933b6f0bfc5630efc076a1"
+    },
+    {
+      "id": "proud",
+      "path": "img/stickers/proud.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1134418,
+      "sha256": "3de084ee7779061148f22e1aa4092577421274289b729443c05a2d191ac12048"
+    },
+    {
+      "id": "excited",
+      "path": "img/stickers/excited.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1080861,
+      "sha256": "ed7bd0e691ae8a2874db28dd85df1dc45bba4dcdbdda7255de6bc347fd840080"
+    },
+    {
+      "id": "calm",
+      "path": "img/stickers/calm.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1136223,
+      "sha256": "467c7b5efa46bf9d5e9f6ec1d3f0fd64b55e42f5b518d58011889565153cf901"
+    },
+    {
+      "id": "tired",
+      "path": "img/stickers/tired.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1080467,
+      "sha256": "9808847cb9a18ae940080dffbac13837bcf2bcc9e3cc0c71aace2d896329ea13"
+    },
+    {
+      "id": "sad",
+      "path": "img/stickers/sad.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 957349,
+      "sha256": "d71828c3acde93004c4aca7bee94694e308bac20e395dabda26beb7631d2c27f"
+    },
+    {
+      "id": "study",
+      "path": "img/stickers/study.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1165237,
+      "sha256": "a32fff525d637e58ad98193e2b92aa893c5ca8228bc77a4e2792c75983230058"
+    },
+    {
+      "id": "teach",
+      "path": "img/stickers/teach.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1189362,
+      "sha256": "a0496c1ba29c067641b944a771b7cf193e52f87a11e0fdffbbd2c72d99ddd23d"
+    },
+    {
+      "id": "code",
+      "path": "img/stickers/code.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1048853,
+      "sha256": "0549800f4558fba96585015e00dd4c34ce78b3f25974968e9010c154c1351cd6"
+    },
+    {
+      "id": "read",
+      "path": "img/stickers/read.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1119161,
+      "sha256": "76279dd179084c868988ea68524253025c9642fac92e951e860c9cae756edcb8"
+    },
+    {
+      "id": "travel",
+      "path": "img/stickers/travel.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1074548,
+      "sha256": "1eac9ee004aefe8c6b8a3bcac4d53e45898cebe99b30cc3fee7a08df50e41dd7"
+    },
+    {
+      "id": "rest",
+      "path": "img/stickers/rest.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1043401,
+      "sha256": "44a89ae88a4219927a96eee0d13ae75f54079d3eab9ac909fdae2a89238af760"
+    },
+    {
+      "id": "goal",
+      "path": "img/stickers/goal.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1267819,
+      "sha256": "ee53de161ae045e01b7b995d3964e7b178790e02c822d859df180048760bfbee"
+    },
+    {
+      "id": "pass",
+      "path": "img/stickers/pass.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1027934,
+      "sha256": "4f20f230366d01c68237f5623ee84ca6329956e27cc2e19a7ea8e7a31e9748b4"
+    },
+    {
+      "id": "anniversary",
+      "path": "img/stickers/anniversary.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1168768,
+      "sha256": "40a98f50ce177ad885d6fa9119ba91df44073b65efbaf172d1c3417e2c9ac5e3"
+    },
+    {
+      "id": "paw",
+      "path": "img/stickers/paw.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 761031,
+      "sha256": "5b1101a5a58e7ea771e9435ded07d5226ab6c9bc0a166043161dee6be4c88e2f"
+    },
+    {
+      "id": "star",
+      "path": "img/stickers/star.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1147830,
+      "sha256": "89761a5da50af404b6644f2491153e8f45f5a3a8dba8c55c389dec46815a088d"
+    },
+    {
+      "id": "cheer",
+      "path": "img/stickers/cheer.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "bytes": 1327443,
+      "sha256": "d441feea4b1eea58600b6a351116899c2df669e75d7a54ad6aef80f478cf6fe0"
+    },
+    {
+      "id": "lavender-desk",
+      "path": "img/backgrounds/lavender-desk.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alphaRange": null,
+      "bytes": 1854407,
+      "sha256": "fa5e6fa6203376d24bb41dac8570326c40bc20688fbf007f483500c03b160814"
+    },
+    {
+      "id": "night-garden",
+      "path": "img/backgrounds/night-garden.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alphaRange": null,
+      "bytes": 1929315,
+      "sha256": "2cfda77f63b67e5e3ed0143986a9731a916a93db9e28d53b4d9a7833d127b6b9"
+    }
+  ]
+}

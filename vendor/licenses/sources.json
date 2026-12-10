@@ -1,0 +1,609 @@
+{
+  "docxBuildLock": "https://github.com/dolanmiu/docx/blob/9.6.1/package-lock.json",
+  "note": "Third-party notice source versions. Additional shared polyfill license versions are retained conservatively. iceberg-js 0.8.1 is the minimum version declared by the pinned storage package.",
+  "sources": [
+    {
+      "package": "available-typed-arrays",
+      "version": "1.0.7",
+      "license": null,
+      "file": "available-typed-arrays-1.0.7-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/available-typed-arrays@1.0.7/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "6d0917530cf3b3dca12c1ab7798e4d38ad0a6798ecc1bd27849a3048ba91d265"
+    },
+    {
+      "package": "base64-js",
+      "version": "1.5.1",
+      "license": null,
+      "file": "base64-js-1.5.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/base64-js@1.5.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "package": "buffer",
+      "version": "5.7.1",
+      "license": null,
+      "file": "buffer-5.7.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/buffer@5.7.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+    },
+    {
+      "package": "call-bind",
+      "version": "1.0.8",
+      "license": "MIT",
+      "file": "call-bind-1.0.8-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/call-bind@1.0.8/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416"
+    },
+    {
+      "package": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "file": "call-bind-apply-helpers-1.0.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/call-bind-apply-helpers@1.0.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "call-bound",
+      "version": "1.0.4",
+      "license": "MIT",
+      "file": "call-bound-1.0.4-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/call-bound@1.0.4/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "core-util-is",
+      "version": "1.0.3",
+      "license": "MIT",
+      "file": "core-util-is-1.0.3-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/core-util-is@1.0.3/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "33b734d60042d0fe0c92dd1fc1e874193a1c899ec3e276a2eb935d2d0bf5b710"
+    },
+    {
+      "package": "define-data-property",
+      "version": "1.1.4",
+      "license": null,
+      "file": "define-data-property-1.1.4-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/define-data-property@1.1.4/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "b41d08bc3624d8c436fc80237d73ebb361985a67f4504bbcd703e5ca2b27254c"
+    },
+    {
+      "package": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "file": "dunder-proto-1.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/dunder-proto@1.0.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    },
+    {
+      "package": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "file": "es-define-property-1.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/es-define-property@1.0.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "es-errors",
+      "version": "1.3.0",
+      "license": null,
+      "file": "es-errors-1.3.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/es-errors@1.3.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "es-object-atoms",
+      "version": "1.1.1",
+      "license": "MIT",
+      "file": "es-object-atoms-1.1.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/es-object-atoms@1.1.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "events",
+      "version": "3.3.0",
+      "license": null,
+      "file": "events-3.3.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/events@3.3.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599"
+    },
+    {
+      "package": "for-each",
+      "version": "0.3.5",
+      "license": "MIT",
+      "file": "for-each-0.3.5-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/for-each@0.3.5/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "d07913d776eef217a95d7ee3ee83577fc3c365b9c870f5a3411f785b81090614"
+    },
+    {
+      "package": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "file": "function-bind-1.1.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/function-bind@1.1.2/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+    },
+    {
+      "package": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "file": "get-intrinsic-1.3.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/get-intrinsic@1.3.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416"
+    },
+    {
+      "package": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "file": "get-proto-1.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/get-proto@1.0.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781"
+    },
+    {
+      "package": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "file": "gopd-1.2.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/gopd@1.2.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5"
+    },
+    {
+      "package": "has-property-descriptors",
+      "version": "1.0.2",
+      "license": null,
+      "file": "has-property-descriptors-1.0.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/has-property-descriptors@1.0.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf"
+    },
+    {
+      "package": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "file": "has-symbols-1.1.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/has-symbols@1.1.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab"
+    },
+    {
+      "package": "has-tostringtag",
+      "version": "1.0.2",
+      "license": null,
+      "file": "has-tostringtag-1.0.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/has-tostringtag@1.0.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa"
+    },
+    {
+      "package": "hash.js",
+      "version": "1.1.7",
+      "license": "MIT",
+      "file": "hash.js-1.1.7-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/hash.js@1.1.7/README.md",
+      "method": "verbatim license section from exact-version installed README",
+      "sha256": "f6ea0899d4a65578f4be7e01b61fa2ffb08268ca06571f4f53d8a82025179982"
+    },
+    {
+      "package": "hasown",
+      "version": "2.0.2",
+      "license": null,
+      "file": "hasown-2.0.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/hasown@2.0.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+    },
+    {
+      "package": "ieee754",
+      "version": "1.2.1",
+      "license": null,
+      "file": "ieee754-1.2.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/ieee754@1.2.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    },
+    {
+      "package": "immediate",
+      "version": "3.0.6",
+      "license": "MIT",
+      "file": "immediate-3.0.6-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/immediate@3.0.6/LICENSE.txt",
+      "method": "copied from exact-version installed package",
+      "sha256": "809e66de579fb7d92503848bbe6d1f348f4f6521a71e5d294fe7cc0c87a3b4ff"
+    },
+    {
+      "package": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "file": "inherits-2.0.4-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/inherits@2.0.4/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+    },
+    {
+      "package": "is-arguments",
+      "version": "1.2.0",
+      "license": null,
+      "file": "is-arguments-1.2.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/is-arguments@1.2.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+    },
+    {
+      "package": "is-callable",
+      "version": "1.2.7",
+      "license": null,
+      "file": "is-callable-1.2.7-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/is-callable@1.2.7/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+    },
+    {
+      "package": "is-generator-function",
+      "version": "1.0.10",
+      "license": null,
+      "file": "is-generator-function-1.0.10-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/is-generator-function@1.0.10/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+    },
+    {
+      "package": "is-typed-array",
+      "version": "1.1.15",
+      "license": "MIT",
+      "file": "is-typed-array-1.1.15-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/is-typed-array@1.1.15/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+    },
+    {
+      "package": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "file": "isarray-1.0.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/isarray@1.0.0/README.md",
+      "method": "verbatim license section from exact-version installed README",
+      "sha256": "66aa9feab8bb39aceebd69f2a357015d57ceab486d3c7a19ff8d3d4110a6d101"
+    },
+    {
+      "package": "jszip",
+      "version": "3.10.1",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "file": "jszip-3.10.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/LICENSE.markdown",
+      "method": "copied from exact-version installed package",
+      "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+    },
+    {
+      "package": "lie",
+      "version": "3.3.0",
+      "license": "MIT",
+      "file": "lie-3.3.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/lie@3.3.0/license.md",
+      "method": "copied from exact-version installed package",
+      "sha256": "5c81b0caa98593408b03125efa25efe622341ed87ae55561968828cd887d64a4"
+    },
+    {
+      "package": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "file": "math-intrinsics-1.1.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/math-intrinsics@1.1.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    },
+    {
+      "package": "minimalistic-assert",
+      "version": "1.0.1",
+      "license": "ISC",
+      "file": "minimalistic-assert-1.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/minimalistic-assert@1.0.1/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "136fee1129ea96ce18b41c26a72f5d4ba196ee41bfd73b55d0b8509cdda148e9"
+    },
+    {
+      "package": "nanoid",
+      "version": "5.1.6",
+      "license": null,
+      "file": "nanoid-5.1.6-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/nanoid@5.1.6/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+    },
+    {
+      "package": "pako",
+      "version": "1.0.11",
+      "license": "(MIT AND Zlib)",
+      "file": "pako-1.0.11-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/pako@1.0.11/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+    },
+    {
+      "package": "possible-typed-array-names",
+      "version": "1.0.0",
+      "license": null,
+      "file": "possible-typed-array-names-1.0.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/possible-typed-array-names@1.0.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "package": "process",
+      "version": "0.11.10",
+      "license": null,
+      "file": "process-0.11.10-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/process@0.11.10/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
+    },
+    {
+      "package": "process-nextick-args",
+      "version": "2.0.1",
+      "license": "MIT",
+      "file": "process-nextick-args-2.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/process-nextick-args@2.0.1/license.md",
+      "method": "copied from exact-version installed package",
+      "sha256": "ecdccbcf39024f624ded480c01c0b25458e1eca8f26ecf040933865ce56d9a4f"
+    },
+    {
+      "package": "readable-stream",
+      "version": "2.3.8",
+      "license": "MIT",
+      "file": "readable-stream-2.3.8-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/readable-stream@2.3.8/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+    },
+    {
+      "package": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "file": "safe-buffer-5.1.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/safe-buffer@5.1.2/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    },
+    {
+      "package": "sax",
+      "version": "1.2.4",
+      "license": null,
+      "file": "sax-1.2.4-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/sax@1.2.4/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "3098be2717081cfe2b88a0faa221cb4f2326720cb8ce869199a9d6234f219319"
+    },
+    {
+      "package": "set-function-length",
+      "version": "1.2.2",
+      "license": null,
+      "file": "set-function-length-1.2.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/set-function-length@1.2.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+    },
+    {
+      "package": "setimmediate",
+      "version": "1.0.5",
+      "license": "MIT",
+      "file": "setimmediate-1.0.5-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/setimmediate@1.0.5/LICENSE.txt",
+      "method": "copied from exact-version installed package",
+      "sha256": "c4b4ad3a5746f1f5249a6dd90396ec519264e1bb02e01e48a6522c48a3a97cb4"
+    },
+    {
+      "package": "stream-browserify",
+      "version": "3.0.0",
+      "license": null,
+      "file": "stream-browserify-3.0.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/stream-browserify@3.0.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "96e5193183476a03da6667d217ce14110191d26ee105338086e94339edf40d5a"
+    },
+    {
+      "package": "readable-stream",
+      "version": "3.6.2",
+      "license": null,
+      "file": "readable-stream-3.6.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/readable-stream@3.6.2/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+    },
+    {
+      "package": "string_decoder",
+      "version": "1.1.1",
+      "license": "MIT",
+      "file": "string_decoder-1.1.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/string_decoder@1.1.1/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+    },
+    {
+      "package": "util",
+      "version": "0.12.5",
+      "license": null,
+      "file": "util-0.12.5-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/util@0.12.5/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43"
+    },
+    {
+      "package": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "file": "util-deprecate-1.0.2-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/util-deprecate@1.0.2/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+    },
+    {
+      "package": "which-typed-array",
+      "version": "1.1.19",
+      "license": "MIT",
+      "file": "which-typed-array-1.1.19-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/which-typed-array@1.1.19/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+    },
+    {
+      "package": "xml",
+      "version": "1.0.1",
+      "license": "MIT",
+      "file": "xml-1.0.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/xml@1.0.1/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "d2b3e2f62078f282f21a8c5119a44cc7313fe6aa4a22094c8ad93f4b577b7901"
+    },
+    {
+      "package": "xml-js",
+      "version": "1.6.11",
+      "license": "MIT",
+      "file": "xml-js-1.6.11-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/xml-js@1.6.11/LICENSE",
+      "method": "copied from exact-version installed package",
+      "sha256": "8ada61091ef0ef154a69321483e5ffadf5c50693ca945047ffb90a6b4b12b088"
+    },
+    {
+      "package": "safe-buffer",
+      "version": "5.2.1",
+      "license": "MIT",
+      "file": "safe-buffer-5.2.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/safe-buffer@5.2.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    },
+    {
+      "package": "docx",
+      "version": "9.6.1",
+      "license": "MIT",
+      "file": "docx-9.6.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/docx@9.6.1/LICENSE",
+      "method": "copied from installed package whose UMD matches shipped bundle",
+      "sha256": "b5b2364c0c95a26b2a2399d7e706a61acac680be1d5b180b00592ee85830bffb"
+    },
+    {
+      "package": "@supabase/supabase-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/functions-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-functions-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/functions-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/auth-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-auth-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/auth-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/realtime-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-realtime-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/realtime-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/storage-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-storage-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/storage-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/postgrest-js",
+      "version": "2.120.0",
+      "license": "MIT",
+      "file": "supabase-postgrest-js-2.120.0-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/postgrest-js@2.120.0/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+    },
+    {
+      "package": "@supabase/phoenix",
+      "version": "0.4.5",
+      "license": "MIT",
+      "file": "supabase-phoenix-0.4.5-LICENSE.md",
+      "source": "https://cdn.jsdelivr.net/npm/@supabase/phoenix@0.4.5/LICENSE.md",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "41a686069f0199ff369d7e5277d5267385cc54d9199f1efc960bacbe2e799255"
+    },
+    {
+      "package": "iceberg-js",
+      "version": "0.8.1",
+      "license": "MIT",
+      "file": "iceberg-js-0.8.1-LICENSE",
+      "source": "https://cdn.jsdelivr.net/npm/iceberg-js@0.8.1/LICENSE",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "e6e972dba808fb9d80863fe90ca222a47710cb850f6e6e2af95cdc0d022f79bd"
+    },
+    {
+      "package": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "file": "tslib-2.8.1-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/tslib@2.8.1/LICENSE.txt",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    },
+    {
+      "package": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "file": "tslib-2.8.1-CopyrightNotice.txt",
+      "source": "https://cdn.jsdelivr.net/npm/tslib@2.8.1/CopyrightNotice.txt",
+      "method": "copied from pinned official npm distribution",
+      "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b"
+    },
+    {
+      "package": "pako (zlib source)",
+      "version": "1.0.11",
+      "license": "Zlib",
+      "file": "pako-1.0.11-ZLIB-NOTICE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/pako@1.0.11/lib/zlib/deflate.js",
+      "method": "verbatim source copyright/license header",
+      "sha256": "170d7d544d380b38d5f76ab5eda29475b44ef537f4564163d6d9bece85c51c13"
+    },
+    {
+      "package": "jszip banner",
+      "version": "3.10.1",
+      "license": "MIT OR GPL-3.0-or-later",
+      "file": "jszip-3.10.1-BANNER.txt",
+      "source": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
+      "method": "verbatim shipped bundle banner",
+      "sha256": "73fae11242ef45ac94fd11e6ec88513f6a6fcee06c8bc319f3e163a0c7f29aa3"
+    }
+  ]
+}

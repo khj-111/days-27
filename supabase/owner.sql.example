@@ -1,0 +1,17 @@
+-- 1. First sign in once with Google (or create your email account in Auth).
+--    The app correctly reports that the account is not yet an allowed owner.
+-- 2. Copy your own user UUID from Supabase > Authentication > Users.
+-- 3. Replace the text below with that UUID, and run in SQL Editor.
+-- 4. Turn OFF "Allow new users to sign up", and keep anonymous sign-ins OFF.
+
+insert into public.diary_owners(owner_id,active)
+values ('REPLACE_WITH_YOUR_AUTH_USER_UUID'::uuid,true)
+on conflict (owner_id) do update set active=true;
+
+-- Inspect registered owners (SQL Editor only):
+select owner_id,active,created_at from public.diary_owners;
+
+-- To revoke an old login after migrating to another identity, explicitly target its UUID:
+-- update public.diary_owners set active=false where owner_id='OLD_AUTH_USER_UUID'::uuid;
+
+-- Do not insert a public, shared, or demonstration account into this list.
