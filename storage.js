@@ -84,7 +84,7 @@
   function flatten(row) { return Object.assign({}, row.data, {id:row.id,_rev:row.revision,_created:row.created_at,_updated:row.updated_at,_deleted:row.deleted_at || null}); }
   function normalizeConfig(input) {
     const c = input || {};
-    return {url:String(c.url || c.supabaseUrl || c.SUPABASE_URL || '').trim().replace(/\/$/, ''),key:String(c.key || c.supabaseKey || c.SUPABASE_PUBLISHABLE_KEY || '').trim(),siteUrl:String(c.siteUrl || '').trim(),bucket:'diary-private',appName:c.appName || '애본의 보라 다이어리'};
+    return {url:String(c.url || c.supabaseUrl || c.SUPABASE_URL || '').trim().replace(/\/$/, ''),key:String(c.key || c.supabaseKey || c.SUPABASE_PUBLISHABLE_KEY || '').trim(),siteUrl:String(c.siteUrl || '').trim(),bucket:'days27_private',appName:c.appName || '애본의 보라 다이어리'};
   }
   function checkConfig(input) {
     const c = normalizeConfig(input);
@@ -140,8 +140,11 @@
       this.config = normalizeConfig(config); this._mode = 'welcome'; this.user = null; this.client = null; this.idb = null;
       this._records = new Map(); this._urls = new Map(); this._listeners = new Set(); this._channel = null; this._clientSubscription = null;
       this._refreshPromise = null; this._signingOut = false; this._generation = 0;
+      // A complete config.js project takes precedence over old browser settings.
+      // A blank deployment still supports configuration from the app's settings UI.
+      const hasDeployedProject = !!(this.config.url && this.config.key);
       let saved; try { saved = JSON.parse(readSetting(CFG_KEY) || 'null'); } catch (_) {}
-      if (saved) this.config = normalizeConfig(Object.assign({}, this.config, saved));
+      if (saved && !hasDeployedProject) this.config = normalizeConfig(Object.assign({}, this.config, saved));
     }
     status() { return {mode:this._mode,user:this.user ? {id:this.user.id,email:this.user.email || ''} : null,configured:!!(this.config.url && this.config.key),online:global.navigator ? navigator.onLine : true}; }
     onChange(callback) { this._listeners.add(callback); return () => this._listeners.delete(callback); }
@@ -217,9 +220,9 @@
       const {data:userData,error:userError} = await client.auth.getUser();
       if (userError || !userData.user) throw fail('로그인이 만료되었습니다. 다시 로그인해 주세요.', 'AUTH');
       const user = userData.user;
-      const {data:owner,error:ownerError} = await client.from('diary_owners').select('owner_id,active').eq('owner_id',user.id).eq('active',true).maybeSingle();
+      const {data:owner,error:ownerError} = await client.from('days27_owners').select('owner_id,active').eq('owner_id',user.id).eq('active',true).maybeSingle();
       if (ownerError) throw fail('Supabase 초기 설정이 필요합니다. supabase/schema.sql 실행 후 본인 UUID를 허용 목록에 등록해 주세요.', 'SETUP_REQUIRED', {detail:ownerError.message});
-      if (!owner) throw fail('이 계정은 다이어리 소유자로 등록되어 있지 않습니다. Auth의 본인 UUID를 diary_owners에 등록해 주세요.', 'OWNER_NOT_ALLOWED', {ownerId:user.id});
+      if (!owner) throw fail('이 계정은 다이어리 소유자로 등록되어 있지 않습니다. Auth의 본인 UUID를 days27_owners에 등록해 주세요.', 'OWNER_NOT_ALLOWED', {ownerId:user.id});
       this._generation++; this._refreshPromise = null; this._leaveLocal(); this._clearUrls(); this._records.clear(); this._mode = 'cloud'; this.user = user; writeSetting(MODE_KEY,'cloud');
       try { await this.refresh(); } catch (error) { this._mode = 'welcome'; this.user = null; throw error; }
       this._emit({type:'connected',mode:'cloud'}); return this.status();
@@ -279,7 +282,7 @@
       let rows = [];
       if (this._mode === 'cloud') {
         for (let offset = 0;;offset += 1000) {
-          const {data,error} = await this.client.from('diary_records').select('*').eq('owner_id',this.user.id).order('id').range(offset,offset+999);
+          const {data,error} = await this.client.from('days27_records').select('*').eq('owner_id',this.user.id).order('id').range(offset,offset+999);
           if (error) throw fail('기록을 불러오지 못했습니다. 인터넷 연결과 권한 설정을 확인해 주세요.', 'CLOUD_READ', {detail:error.message});
           rows.push(...data); if (data.length < 1000) break;
         }
@@ -300,17 +303,17 @@
         if (current || Number.isInteger(record._rev)) {
           if (!Number.isInteger(record._rev)) throw fail('기록을 다시 불러온 후 수정해 주세요.', 'CONFLICT');
           const update = {data}; if (deleted !== undefined) update.deleted_at = deleted;
-          const {data:saved,error} = await this.client.from('diary_records').update(update).eq('owner_id',this.user.id).eq('id',id).eq('kind',kind).eq('revision',record._rev).select().maybeSingle();
+          const {data:saved,error} = await this.client.from('days27_records').update(update).eq('owner_id',this.user.id).eq('id',id).eq('kind',kind).eq('revision',record._rev).select().maybeSingle();
           if (error) throw this._cloudError(error);
           if (!saved) {
-            const {data:latest} = await this.client.from('diary_records').select('*').eq('owner_id',this.user.id).eq('id',id).maybeSingle();
+            const {data:latest} = await this.client.from('days27_records').select('*').eq('owner_id',this.user.id).eq('id',id).maybeSingle();
             if (latest) this._records.set(id,latest);
             throw fail('다른 탭이나 기기에서 이 기록이 변경되었습니다. 입력 내용을 보관하고 최신 기록을 확인해 주세요.', 'CONFLICT', {latest:latest ? flatten(latest) : null});
           }
           row = saved;
         } else {
           const insert = {id,owner_id:this.user.id,kind,data,created_at:record._created && !Number.isNaN(Date.parse(record._created)) ? record._created : stamp,deleted_at:deleted || null};
-          const {data:saved,error} = await this.client.from('diary_records').insert(insert).select().single();
+          const {data:saved,error} = await this.client.from('days27_records').insert(insert).select().single();
           if (error) throw this._cloudError(error); row = saved;
         }
       } else {

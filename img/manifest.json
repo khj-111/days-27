@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-10",
-  "method": "OpenAI built-in image generation; original full-size PNG assets copied without post-processing",
+  "method": "OpenAI built-in image generation; happy/pass/anniversary precisely edited to remove extra limbs; all final PNGs copied without post-processing",
   "assets": [
     {
       "id": "happy",
@@ -12,8 +12,9 @@
         0,
         255
       ],
-      "bytes": 1018582,
-      "sha256": "2da52b67b4b9205e276b7e22b526a622e93b236bad933b6f0bfc5630efc076a1"
+      "bytes": 997247,
+      "sha256": "139d6855a1291b8b4c4b00da75ab7c1281bf38a7d389f9e544bcfb4d2c1ce033",
+      "revisionNote": "Extra limbs corrected: two forepaws and two hind paws"
     },
     {
       "id": "proud",
@@ -181,8 +182,9 @@
         0,
         255
       ],
-      "bytes": 1027934,
-      "sha256": "4f20f230366d01c68237f5623ee84ca6329956e27cc2e19a7ea8e7a31e9748b4"
+      "bytes": 1053926,
+      "sha256": "d6f3c36270ca4fc637000afd4de7bb1dad487cd0fd6c76c2e988ee51a3dc74b2",
+      "revisionNote": "Extra limbs corrected: two forepaws and two hind paws"
     },
     {
       "id": "anniversary",
@@ -194,8 +196,9 @@
         0,
         255
       ],
-      "bytes": 1168768,
-      "sha256": "40a98f50ce177ad885d6fa9119ba91df44073b65efbaf172d1c3417e2c9ac5e3"
+      "bytes": 1137296,
+      "sha256": "59c4df60fae2ffeb3cc524842126ff231ad711cb5dd2ba56cce782097bffab27",
+      "revisionNote": "Extra limbs corrected: two forepaws and two hind paws"
     },
     {
       "id": "paw",
@@ -256,5 +259,7 @@
       "bytes": 1929315,
       "sha256": "2cfda77f63b67e5e3ed0143986a9731a916a93db9e28d53b4d9a7833d127b6b9"
     }
-  ]
+  ],
+  "updated": "2026-12-10",
+  "revision": "1.0.2"
 }

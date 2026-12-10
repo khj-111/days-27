@@ -9,7 +9,7 @@ HTML, CSS, JavaScript와 이미지를 함께 제공하며 npm 설치나 빌드�
 1. ZIP을 완전히 압축 해제합니다. 압축 파일 안의 미리보기로 실행하지 않습니다.
 2. `index.html`과 `img`, `vendor`가 같은 폴더 안에 있는지 확인합니다.
 3. `index.html`을 브라우저로 엽니다.
-4. 첫 화면에서 `이 브라우저에서 시작`을 선택하면 빈 개인 다이어리가 열립니다. 예시가 필요하면 `샘플 다이어리 둘러보기`를 선택합니다.
+4. 첫 화면에서 `로컬 개인 다이어리 열기`를 선택하면 빈 개인 다이어리가 열립니다. 예시가 필요하면 `샘플 보기`를 선택합니다. 클라우드 로그인은 아래 Supabase 준비를 마친 뒤 사용합니다.
 5. `설정 → 나의 기본 정보`에서 이름과 한 줄 소개를 바꾸고, `내가 가고 싶은 방향`에 2027년의 성장 방향을 적습니다.
 
 샘플 공간과 개인 공간은 별도로 저장됩니다. 샘플의 일정, 금액, 목표는 사용법을 보여주는 예시입니다. 샘플 화면의 `내 빈 다이어리 시작`을 누르면 개인 공간으로 이동합니다.
@@ -97,23 +97,21 @@ GitHub에는 코드와 기본 디자인 이미지가 올라갑니다. 개인 일
 
 ### 데이터베이스와 공개 설정
 
-1. 자신의 Supabase 프로젝트를 만듭니다.
-2. SQL Editor에 `supabase/schema.sql` 전체를 붙여 넣고 실행합니다. `diary_owners`, `diary_records` 테이블과 비공개 `diary-private` 버킷을 구성합니다.
-3. 프로젝트의 Project URL과 Publishable key를 확인합니다.
-4. 앱 첫 화면의 `Supabase 연결하기` 또는 `설정 → 저장 공간 → 연결 설정`에서 URL, 공개 키, 사이트 주소를 입력합니다.
-5. 모든 기기에서 같은 기본 설정을 쓰려면 `config.js`를 수정해 다시 배포합니다. 앱에서 입력한 연결 설정은 해당 브라우저에 저장됩니다.
+이번 배포본의 `config.js`에는 제공한 Project URL과 Publishable key가 이미 등록되어 있습니다.
 
-`config.js` 예시는 다음과 같습니다. 실제 프로젝트 값으로 교체합니다.
+| 설정 | 현재 값 |
+|---|---|
+| 프로젝트 URL | `https://aujvpcpjpgxghxmsheur.supabase.co` |
+| Publishable key | 사용자 제공 공개 키가 `config.js`에 등록됨 |
+| 파일 버킷 | `days27_private` |
+| 로그인 복귀 주소 | 빈 값: 실행 중인 HTTP(S) 앱 기본 주소를 자동 사용 |
 
-```js
-window.DIARY_CONFIG = {
-  url: 'https://프로젝트참조값.supabase.co',
-  key: 'sb_publishable_공개용키',
-  siteUrl: 'https://본인계정.github.io/aebon-purple-diary/',
-  bucket: 'diary-private',
-  appName: '애본의 보라 다이어리'
-};
-```
+1. 제공한 Supabase 프로젝트의 SQL Editor에서 `supabase/schema.sql` 전체를 실행합니다. 이미 동일한 `days27_` 구조를 설치했다면 상태를 확인합니다.
+2. `days27_owners`, `days27_records` 테이블과 비공개 `days27_private` 버킷을 확인합니다.
+3. 아래 설명에 따라 로그인 제공자와 본인 소유자 UUID를 설정합니다.
+4. 실제 GitHub Pages 주소가 생기면 Supabase Auth의 Site URL·Redirect URL에 등록합니다. 앱의 `siteUrl`은 비워 두면 그 실행 주소를 자동 사용합니다.
+
+새로고침할 때는 URL과 키가 모두 들어 있는 `config.js`의 설정을 먼저 사용합니다. 이전 브라우저에 다른 프로젝트 설정이 저장돼 있어도 배포된 설정을 바꾸지 않습니다. 앱의 연결 설정 화면에서 바꾼 값은 현재 탭에 적용되며, 계속 사용할 변경은 `현재 설정 파일 내려받기`로 받은 파일을 `config.js`로 교체해 배포합니다. URL·키가 모두 설정되지 않은 빈 배포본에서는 브라우저에 저장한 설정을 사용할 수 있습니다.
 
 공개 키는 로그인과 RLS를 통과한 요청에만 권한을 줍니다. `secret`, `service_role`, 데이터베이스 비밀번호, Google client secret, AI 키는 앱 파일이나 GitHub에 넣지 않습니다. [Supabase API 키 안내](https://supabase.com/docs/guides/getting-started/api-keys)
 
@@ -125,13 +123,13 @@ window.DIARY_CONFIG = {
 4. 처음 본인 계정이 만들어질 때는 신규 가입을 잠시 허용한 상태에서 앱의 `Google로 로그인`을 한 번 실행합니다. 아직 소유자로 등록되지 않았다는 안내는 이 단계에서 정상입니다.
 5. Supabase `Authentication → Users`에서 자신의 User UID를 복사합니다.
 6. `supabase/owner.sql.example`의 `REPLACE_WITH_YOUR_AUTH_USER_UUID`를 해당 UUID로 교체해 SQL Editor에서 실행합니다.
-7. `Allow new users to sign up`을 끄고 익명 로그인도 꺼둡니다. 앱에서 다시 로그인하거나 새로고침합니다.
+7. 전용 개인 프로젝트라면 신규·익명 가입을 끌 수 있습니다. 다른 앱과 프로젝트를 공유하면 다른 앱에 필요한 Auth 가입 설정을 유지하세요. 다이어리는 `days27_owners`에 등록된 계정만 사용합니다. 앱에서 다시 로그인하거나 새로고침합니다.
 
 Google과 Supabase의 URL은 역할이 다릅니다. Google의 callback은 Supabase가 표시하는 주소이고, Supabase의 로그인 후 복귀 주소는 본인의 Pages 주소입니다. 파일을 더블클릭한 `file://` 주소에서는 클라우드 로그인을 진행할 수 없습니다. Pages의 HTTPS 주소 또는 localhost 웹서버에서 설정합니다. [Google 로그인 공식 안내](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 
 이메일 코드를 사용하려면 Supabase에 본인 이메일 계정을 먼저 등록하고 그 User UID도 소유자로 등록합니다. Email provider와 메일 발송 설정을 완료한 뒤 로그인 메일 템플릿에 `{{ .Token }}`을 넣습니다. 앱에서 이메일 코드 요청 후 받은 코드를 입력합니다. 이 앱의 코드 요청은 새 사용자를 자동 가입시키지 않습니다. [이메일 코드 공식 안내](https://supabase.com/docs/guides/auth/auth-email-passwordless)
 
-데이터베이스는 로그인 UUID와 허용된 소유자 목록을 함께 확인합니다. 파일 버킷은 비공개이며 소유자의 폴더에만 접근하도록 정책을 제공합니다. 실제 사용자의 Supabase 프로젝트에서는 본인 로그인·저장·재로그인, 로그아웃 상태의 접근 거부와 허용되지 않은 계정의 접근 거부를 확인해야 합니다. 이 패키지에는 실제 프로젝트 연결 정보가 없으며 실서비스에서의 로그인·RLS 검증은 완료하지 않았습니다. [RLS 공식 설명](https://supabase.com/docs/guides/database/postgres/row-level-security)
+데이터베이스는 로그인 UUID와 허용된 소유자 목록을 함께 확인합니다. 파일 버킷은 비공개이며 소유자의 폴더에만 접근하도록 정책을 제공합니다. 실제 사용자의 Supabase 프로젝트에서는 본인 로그인·저장·재로그인, 로그아웃 상태의 접근 거부와 허용되지 않은 계정의 접근 거부를 확인해야 합니다. 이 패키지에는 제공한 프로젝트 연결 정보가 등록되어 있으며, 실제 서버에서의 SQL 실행·로그인·RLS 검증은 진행하지 않았습니다. [RLS 공식 설명](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
 ## 7. 백업, 이동, 복원
 
@@ -177,7 +175,7 @@ Supabase의 데이터베이스 백업은 Storage의 원본 파일을 대신하�
 | 첫 화면이 비어 있거나 스티커가 안 보여요 | ZIP 전체를 풀었는지, `index.html` 옆에 JS·CSS와 `img`, `vendor`가 함께 있는지 확인합니다. |
 | 이전 기록이 보이지 않아요 | 로컬·샘플·클라우드 모드, 브라우저, 사이트 주소가 이전과 같은지 확인합니다. 다른 공간으로 이동했다면 원래 공간에서 백업해 가져옵니다. |
 | Google 로그인 후 돌아오지 않아요 | Pages 기본 주소, Supabase Site URL·Redirect URL, Google의 Supabase callback을 각각 확인합니다. |
-| 소유자로 등록되지 않았다고 나와요 | 로그인한 계정의 User UID를 `diary_owners`에 활성 상태로 등록했는지 확인합니다. |
+| 소유자로 등록되지 않았다고 나와요 | 로그인한 계정의 User UID를 `days27_owners`에 활성 상태로 등록했는지 확인합니다. |
 | 다른 곳에서 수정된 기록이라고 나와요 | 최신 기록을 불러온 후 변경 내용을 다시 확인합니다. 저장 실패한 일기는 제공되는 초안 복구·내려받기 안내를 사용합니다. |
 | 이메일 코드가 안 와요 | 기존 Auth 계정 여부, 메일 제공자 설정·발송 제한, 스팸함과 `{{ .Token }}` 템플릿을 확인합니다. |
 | 인쇄 화면이 열리지 않아요 | 해당 사이트의 팝업을 허용하고 `인쇄·PDF`를 다시 실행합니다. |
@@ -204,3 +202,15 @@ Supabase의 데이터베이스 백업은 Storage의 원본 파일을 대신하�
 ## 검수 기록
 
 실제 로컬 브라우저 검수 범위와 계정 연결 후 확인할 사항은 `docs/TEST_REPORT.md`에 정리했습니다.
+
+## v1.0.1 변경: days27_ 접두어
+
+앱 전용 SQL 객체는 `days27_`, 비공개 버킷은 `days27_private`로 통일했습니다. `storage.js`와 `config.js`의 호출 대상도 일치합니다. SQL만 바꾸면 이전 앱은 기존 테이블을 계속 조회하므로 업데이트 앱 파일도 함께 배포하세요. 기존 서버 자료는 자동으로 이름 변경하거나 이전하지 않으며, 이전 앱에서 사진 포함 전체 백업 후 새 공간으로 가져올 수 있습니다. 브라우저의 기존 로컬 저장 이름과 백업 형식은 유지합니다. 상세 내용은 `docs/PREFIX_UPDATE.md`를 참고하세요.
+
+## v1.0.2 연결 설정
+
+제공한 Supabase URL·Publishable key를 `config.js`에 등록했습니다. 실제 서버에 로그인하거나 SQL을 실행하지 않았습니다. 프로젝트 설정 우선순위와 자동 복귀 주소, 설정 파일 다운로드의 버킷 일치 여부를 로컬에서 확인했습니다.
+
+## v1.0.2 이미지 수정
+
+기쁨·합격 축하·기념일 스티커에서 중복 다리 2개씩을 제거하여 고양이 한 마리의 앞발 2개·뒷발 2개를 유지했습니다. 스티커와 배경 전체 검수 결과는 img/IMAGE_REVIEW.md에 있습니다. 새 이미지가 브라우저 캐시 때문에 바로 보이지 않으면 페이지를 강력 새로고침하세요.

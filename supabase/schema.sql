@@ -1,35 +1,36 @@
--- 애본의 보라 다이어리 v1.0
+-- 애본의 보라 다이어리 v1.0.1 · days27_ namespace
 -- Run in the SQL Editor of your OWN Supabase project.
--- Re-runnable: touches only diary_* objects and the diary-private bucket.
+-- Re-runnable: manages this app's days27_* objects and days27_private bucket.
+-- Creates a new namespace; does not rename/copy/delete existing diary_* data.
 -- This does not register any owner. Complete owner.sql.example after first sign-in.
 
 begin;
 
-create table if not exists public.diary_owners (
+create table if not exists public.days27_owners (
   owner_id uuid primary key references auth.users(id) on delete cascade,
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
-alter table public.diary_owners enable row level security;
-revoke all on public.diary_owners from anon, authenticated;
-grant select on public.diary_owners to authenticated;
-drop policy if exists diary_owner_self_read on public.diary_owners;
-create policy diary_owner_self_read on public.diary_owners
+alter table public.days27_owners enable row level security;
+revoke all on public.days27_owners from anon, authenticated;
+grant select on public.days27_owners to authenticated;
+drop policy if exists days27_owner_self_read on public.days27_owners;
+create policy days27_owner_self_read on public.days27_owners
   for select to authenticated using (owner_id = (select auth.uid()) and active);
 
-create or replace function public.diary_is_owner()
+create or replace function public.days27_is_owner()
 returns boolean language sql stable security definer
 set search_path = ''
 as $$
   select exists (
-    select 1 from public.diary_owners
+    select 1 from public.days27_owners
     where owner_id = (select auth.uid()) and active
   );
 $$;
-revoke all on function public.diary_is_owner() from public, anon;
-grant execute on function public.diary_is_owner() to authenticated;
+revoke all on function public.days27_is_owner() from public, anon;
+grant execute on function public.days27_is_owner() to authenticated;
 
-create or replace function public.diary_payload_valid(record_kind text, payload jsonb)
+create or replace function public.days27_payload_valid(record_kind text, payload jsonb)
 returns boolean language plpgsql immutable
 set search_path = ''
 as $$
@@ -78,10 +79,10 @@ exception when others then
   return false;
 end;
 $$;
-revoke all on function public.diary_payload_valid(text,jsonb) from public, anon;
-grant execute on function public.diary_payload_valid(text,jsonb) to authenticated;
+revoke all on function public.days27_payload_valid(text,jsonb) from public, anon;
+grant execute on function public.days27_payload_valid(text,jsonb) to authenticated;
 
-create table if not exists public.diary_records (
+create table if not exists public.days27_records (
   id uuid not null default gen_random_uuid(),
   owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   kind text not null,
@@ -91,15 +92,15 @@ create table if not exists public.diary_records (
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   primary key (owner_id, id),
-  constraint diary_record_payload_check check (public.diary_payload_valid(kind,data))
+  constraint days27_record_payload_check check (public.days27_payload_valid(kind,data))
 );
-create index if not exists diary_records_owner_kind on public.diary_records(owner_id,kind);
-create index if not exists diary_records_owner_updated on public.diary_records(owner_id,updated_at desc);
-create unique index if not exists diary_records_transaction_import_key
-  on public.diary_records(owner_id,(data->>'importKey'))
+create index if not exists days27_records_owner_kind on public.days27_records(owner_id,kind);
+create index if not exists days27_records_owner_updated on public.days27_records(owner_id,updated_at desc);
+create unique index if not exists days27_records_transaction_import_key
+  on public.days27_records(owner_id,(data->>'importKey'))
   where kind='transactions' and (data->>'importKey') is not null and (data->>'importKey') <> '';
 
-create or replace function public.diary_record_revision()
+create or replace function public.days27_record_revision()
 returns trigger language plpgsql
 set search_path = ''
 as $$
@@ -120,32 +121,32 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.diary_record_revision() from public, anon;
-drop trigger if exists diary_records_revision_trigger on public.diary_records;
-create trigger diary_records_revision_trigger
-  before insert or update on public.diary_records
-  for each row execute function public.diary_record_revision();
+revoke all on function public.days27_record_revision() from public, anon;
+drop trigger if exists days27_records_revision_trigger on public.days27_records;
+create trigger days27_records_revision_trigger
+  before insert or update on public.days27_records
+  for each row execute function public.days27_record_revision();
 
-alter table public.diary_records enable row level security;
-revoke all on public.diary_records from anon, authenticated;
-grant select, insert, update on public.diary_records to authenticated;
-drop policy if exists diary_records_owner_select on public.diary_records;
-drop policy if exists diary_records_owner_insert on public.diary_records;
-drop policy if exists diary_records_owner_update on public.diary_records;
-create policy diary_records_owner_select on public.diary_records
+alter table public.days27_records enable row level security;
+revoke all on public.days27_records from anon, authenticated;
+grant select, insert, update on public.days27_records to authenticated;
+drop policy if exists days27_records_owner_select on public.days27_records;
+drop policy if exists days27_records_owner_insert on public.days27_records;
+drop policy if exists days27_records_owner_update on public.days27_records;
+create policy days27_records_owner_select on public.days27_records
   for select to authenticated
-  using (owner_id = (select auth.uid()) and (select public.diary_is_owner()));
-create policy diary_records_owner_insert on public.diary_records
+  using (owner_id = (select auth.uid()) and (select public.days27_is_owner()));
+create policy days27_records_owner_insert on public.days27_records
   for insert to authenticated
-  with check (owner_id = (select auth.uid()) and (select public.diary_is_owner()));
-create policy diary_records_owner_update on public.diary_records
+  with check (owner_id = (select auth.uid()) and (select public.days27_is_owner()));
+create policy days27_records_owner_update on public.days27_records
   for update to authenticated
-  using (owner_id = (select auth.uid()) and (select public.diary_is_owner()))
-  with check (owner_id = (select auth.uid()) and (select public.diary_is_owner()));
+  using (owner_id = (select auth.uid()) and (select public.days27_is_owner()))
+  with check (owner_id = (select auth.uid()) and (select public.days27_is_owner()));
 
 -- Private storage. Do not change this bucket to public.
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
-values ('diary-private','diary-private',false,20971520,array[
+values ('days27_private','days27_private',false,20971520,array[
   'image/jpeg','image/png','image/webp','image/gif','image/avif','image/heic','image/heif',
   'application/pdf','text/plain','text/csv',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -153,22 +154,23 @@ values ('diary-private','diary-private',false,20971520,array[
 ])
 on conflict (id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 
-drop policy if exists diary_files_owner_select on storage.objects;
-drop policy if exists diary_files_owner_insert on storage.objects;
-drop policy if exists diary_files_owner_update on storage.objects;
-drop policy if exists diary_files_owner_delete on storage.objects;
-create policy diary_files_owner_select on storage.objects for select to authenticated
-  using (bucket_id='diary-private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.diary_is_owner()));
-create policy diary_files_owner_insert on storage.objects for insert to authenticated
-  with check (bucket_id='diary-private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.diary_is_owner()));
-create policy diary_files_owner_update on storage.objects for update to authenticated
-  using (bucket_id='diary-private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.diary_is_owner()))
-  with check (bucket_id='diary-private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.diary_is_owner()));
-create policy diary_files_owner_delete on storage.objects for delete to authenticated
-  using (bucket_id='diary-private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.diary_is_owner()));
+drop policy if exists days27_files_owner_select on storage.objects;
+drop policy if exists days27_files_owner_insert on storage.objects;
+drop policy if exists days27_files_owner_update on storage.objects;
+drop policy if exists days27_files_owner_delete on storage.objects;
+create policy days27_files_owner_select on storage.objects for select to authenticated
+  using (bucket_id='days27_private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.days27_is_owner()));
+create policy days27_files_owner_insert on storage.objects for insert to authenticated
+  with check (bucket_id='days27_private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.days27_is_owner()));
+create policy days27_files_owner_update on storage.objects for update to authenticated
+  using (bucket_id='days27_private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.days27_is_owner()))
+  with check (bucket_id='days27_private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.days27_is_owner()));
+create policy days27_files_owner_delete on storage.objects for delete to authenticated
+  using (bucket_id='days27_private' and (storage.foldername(name))[1] = (select auth.uid())::text and (select public.days27_is_owner()));
 
 commit;
 
 -- After first successful identity-provider sign-in, register ONLY your UUID using owner.sql.example.
--- Then turn OFF Auth > Sign In / Providers > Allow new users to sign up.
--- Keep anonymous sign-ins OFF. Browser clients must never receive a secret/service_role key.
+-- Auth settings are shared across apps in this project. Keep other apps' sign-up requirements.
+-- On a dedicated personal project, you may disable new/anonymous sign-ins after owner setup.
+-- Browser clients must never receive a secret/service_role key.

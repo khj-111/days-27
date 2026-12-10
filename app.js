@@ -320,8 +320,8 @@
   });
   App.on('config.open',()=>{
     const c=App.db.config||window.DIARY_CONFIG||{};
-    App.openModal('Supabase 연결 설정',`<p class="help-panel" style="margin-bottom:18px">ZIP 안의 설정 안내에 따라 데이터베이스와 본인 계정을 준비한 뒤 입력해 주세요. 여기에 입력하는 키는 브라우저 공개용 Publishable 키입니다.</p><div class="field"><label>프로젝트 URL</label><input type="url" name="url" required placeholder="https://your-project.supabase.co" value="${h(c.url||c.supabaseUrl||'')}"></div><div class="field"><label>Publishable key</label><textarea name="key" required rows="3" placeholder="sb_publishable_...">${h(c.key||c.supabaseKey||'')}</textarea><small>secret / service_role 키는 입력하지 마세요.</small></div><div class="field"><label>로그인 복귀 주소</label><input name="siteUrl" type="url" placeholder="https://yourname.github.io/your-repo/" value="${h(c.siteUrl||(location.protocol==='file:'?'':location.origin+location.pathname))}"><small>Google 로그인은 GitHub Pages 또는 localhost 웹 주소에서 사용합니다.</small></div><div class="inline-actions"><a href="START_HERE.html" target="_blank" rel="noopener" class="btn secondary small">설정 안내 열기</a><button type="button" class="btn ghost small" data-action="config.download">현재 설정 파일 내려받기</button></div>`,{onSubmit:async form=>{
-      await App.db.configure(App.values(form));App.closeModal();App.toast('연결 설정을 저장했어요. 로그인해서 시작해 주세요.');
+    App.openModal('Supabase 연결 설정',`<p class="help-panel" style="margin-bottom:18px">프로젝트 URL과 공개용 Publishable 키를 확인할 수 있어요. 데이터베이스와 본인 계정은 설정 안내에 따라 준비해 주세요.</p><div class="field"><label>프로젝트 URL</label><input type="url" name="url" required placeholder="https://your-project.supabase.co" value="${h(c.url||c.supabaseUrl||'')}"></div><div class="field"><label>Publishable key</label><textarea name="key" required rows="3" placeholder="sb_publishable_...">${h(c.key||c.supabaseKey||'')}</textarea><small>secret / service_role 키는 입력하지 마세요.</small></div><div class="field"><label>로그인 복귀 주소</label><input name="siteUrl" type="url" placeholder="https://yourname.github.io/your-repo/" value="${h(c.siteUrl||(location.protocol==='file:'?'':location.origin+location.pathname))}"><small>Google 로그인은 GitHub Pages 또는 localhost 웹 주소에서 사용합니다.</small></div><p class="small muted" style="margin:12px 0">${window.DIARY_CONFIG?.url&&window.DIARY_CONFIG?.key?'새로고침하면 config.js의 프로젝트 설정이 적용돼요. 영구적으로 바꾸려면 아래에서 설정 파일을 내려받아 교체해 주세요.':'입력한 설정은 이 브라우저에 저장돼요. 모든 기기에 적용하려면 아래 설정 파일을 내려받아 배포해 주세요.'}</p><div class="inline-actions"><a href="START_HERE.html" target="_blank" rel="noopener" class="btn secondary small">설정 안내 열기</a><button type="button" class="btn ghost small" data-action="config.download">현재 설정 파일 내려받기</button></div>`,{onSubmit:async form=>{
+      await App.db.configure(App.values(form));App.closeModal();App.toast(window.DIARY_CONFIG?.url&&window.DIARY_CONFIG?.key?'이 탭에 연결 설정을 적용했어요. 변경을 유지하려면 설정 파일도 교체해 주세요.':'연결 설정을 저장했어요. 로그인해서 시작해 주세요.');
       if(!isActive())renderWelcome();else await App.refresh();
     }});
   });
@@ -329,7 +329,7 @@
     const form=document.getElementById('modal-form'),data=form?App.values(form):App.db.config;
     if(form&&!form.reportValidity())return;
     window.DiaryStorage.validateConfig(data);
-    const cfg={url:data.url||'',key:data.key||'',siteUrl:data.siteUrl||'',appName:'애본의 보라 다이어리'};
+    const cfg={url:data.url||'',key:data.key||'',siteUrl:data.siteUrl||'',bucket:'days27_private',appName:'애본의 보라 다이어리'};
     App.download(new Blob(['window.DIARY_CONFIG = '+JSON.stringify(cfg,null,2)+';\n'],{type:'text/javascript'}),'config.js');
     App.toast('압축을 푼 폴더의 config.js를 이 파일로 교체하면 돼요.');
   });

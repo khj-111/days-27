@@ -25,9 +25,9 @@
 | study | 공부 | 활동 | `stickers/study.png` | 공책과 연필로 공부하는 흰 고양이 |
 | teach | 강의 | 활동 | `stickers/teach.png` | 작은 칠판 옆에서 설명하는 턱시도 고양이 |
 | code | 코딩 | 활동 | `stickers/code.png` | 노트북을 사용하는 턱시도 고양이 |
-| read | 독서 | 활동 | `stickers/read.png` | 책을 읽는 흰 고양이 |
-| travel | 여행 | 활동 | `stickers/travel.png` | 여행 가방을 준비한 턱시도 고양이 |
-| rest | 휴식 | 활동 | `stickers/rest.png` | 보라색 방석에서 쉬는 흰 고양이 |
+| read | 독서 | 활동 | `stickers/read.png` | 책을 읽는 턱시도 고양이 |
+| travel | 여행 | 활동 | `stickers/travel.png` | 여행 가방을 준비한 흰 고양이 |
+| rest | 휴식 | 활동 | `stickers/rest.png` | 보라색 방석에서 쉬는 턱시도 고양이 |
 | goal | 목표 달성 | 성취 | `stickers/goal.png` | 별 깃발 옆에서 목표 달성을 축하하는 턱시도 고양이 |
 | pass | 합격 축하 | 성취 | `stickers/pass.png` | 체크 표시와 리본이 있는 증서를 든 흰 고양이 |
 | anniversary | 기념일 | 성취 | `stickers/anniversary.png` | 별 촛불 케이크와 선물 옆의 흰 고양이 |
@@ -67,7 +67,7 @@
 
 ## 검증 및 파일 교체
 
-`manifest.json`에는 PNG 20개의 경로, 크기, 바이트 수, 색상 모드, 알파 범위와 SHA-256을 기록했습니다. 모든 스티커는 RGBA 형식이며 투명도 최솟값 0과 최댓값 255를 확인했습니다. 이미지 원본 전체 크기는 23,533,009바이트입니다.
+`manifest.json`에는 PNG 20개의 경로, 크기, 바이트 수, 색상 모드, 알파 범위와 SHA-256을 기록했습니다. 모든 스티커는 RGBA 형식이며 투명도 최솟값 0과 최댓값 255를 확인했습니다. 현재 PNG 이미지 전체 크기는 23,506,194바이트입니다.
 
 새 스티커를 추가하려면 파일을 `img/stickers/`에 놓고 `stickers.js`의 `window.STICKERS` 배열에 고유한 `id`, 한글 `label`, `category`, 상대 경로 `src`를 추가하세요. 기존 스티커 파일을 바꿀 때에는 같은 ID와 파일명을 유지하면 저장된 일기의 스티커 참조도 유지됩니다. 이미지가 없는 파일명으로 레지스트리를 변경하지 않도록 주의하세요.
 
@@ -78,3 +78,7 @@
 ```
 
 브라우저에는 필요한 스티커만 표시하거나 `loading="lazy"`를 적용하면 초기 이미지 요청량을 줄일 수 있습니다.
+
+## v1.0.2 수정
+
+고양이 스티커 18개와 배경 2개를 검수했고, 발이 총 6개로 그려진 happy·pass·anniversary 세 이미지를 앞발 2개와 뒷발 2개로 수정했습니다. 다른 이미지 17개는 원본을 유지했습니다. 동일한 파일명과 투명 PNG 형식을 유지하며, 자세한 판정과 편집 프롬프트는 IMAGE_REVIEW.md에 있습니다.

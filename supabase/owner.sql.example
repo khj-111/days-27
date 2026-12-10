@@ -2,16 +2,17 @@
 --    The app correctly reports that the account is not yet an allowed owner.
 -- 2. Copy your own user UUID from Supabase > Authentication > Users.
 -- 3. Replace the text below with that UUID, and run in SQL Editor.
--- 4. Turn OFF "Allow new users to sign up", and keep anonymous sign-ins OFF.
+-- 4. Keep shared-project Auth settings appropriate for all apps.
+--    Only a dedicated personal project should disable new/anonymous sign-ins globally.
 
-insert into public.diary_owners(owner_id,active)
+insert into public.days27_owners(owner_id,active)
 values ('REPLACE_WITH_YOUR_AUTH_USER_UUID'::uuid,true)
 on conflict (owner_id) do update set active=true;
 
 -- Inspect registered owners (SQL Editor only):
-select owner_id,active,created_at from public.diary_owners;
+select owner_id,active,created_at from public.days27_owners;
 
 -- To revoke an old login after migrating to another identity, explicitly target its UUID:
--- update public.diary_owners set active=false where owner_id='OLD_AUTH_USER_UUID'::uuid;
+-- update public.days27_owners set active=false where owner_id='OLD_AUTH_USER_UUID'::uuid;
 
 -- Do not insert a public, shared, or demonstration account into this list.

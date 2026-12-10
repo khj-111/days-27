@@ -2,7 +2,7 @@
 
 이 앱은 설치 과정 없이 HTML, CSS, JS 파일을 함께 배포하는 정적 웹앱입니다. 로컬 모드에서는 브라우저의 IndexedDB에 기록과 원본 파일을 저장합니다. 클라우드 모드는 사용자가 소유한 Supabase 프로젝트에 로그인한 뒤 데이터를 저장합니다.
 
-앱 파일만 받은 상태에는 실제 Supabase 프로젝트가 연결되어 있지 않습니다. 이 문서대로 설정한 뒤 본인 계정으로 로그인하면 여러 기기에서 같은 데이터를 사용할 수 있습니다.
+이번 배포본에는 제공한 Supabase 프로젝트 URL과 Publishable key가 `config.js`에 등록되어 있습니다. 서버의 SQL·로그인 제공자·소유자 등록은 이 문서대로 준비한 뒤 사용합니다. 실제 서버 설정과 로그인 검증은 진행하지 않았습니다.
 
 ## 1. 모드의 차이
 
@@ -16,24 +16,27 @@
 
 ## 2. 프로젝트와 데이터 구조 만들기
 
-1. 자신의 Supabase 계정에서 새 프로젝트를 만듭니다. 기존 프로젝트를 사용할 때는 다른 앱과 구분되는지 먼저 확인합니다.
+1. 제공한 프로젝트 `https://aujvpcpjpgxghxmsheur.supabase.co`의 Supabase 대시보드를 엽니다. 앱 전용 구조에는 `days27_` 접두어를 사용합니다.
 2. SQL Editor를 열어 패키지의 `supabase/schema.sql` 전체를 실행합니다.
-3. Table Editor에서 `diary_owners`, `diary_records`가 생성됐는지 확인합니다.
-4. Storage에서 `diary-private` 버킷이 Private인지 확인합니다.
+3. Table Editor에서 `days27_owners`, `days27_records`가 생성됐는지 확인합니다.
+4. Storage에서 `days27_private` 버킷이 Private인지 확인합니다.
 
-SQL은 같은 프로젝트에서 다시 실행할 수 있습니다. 다이어리 전용 테이블·함수·정책과 `diary-private` 버킷을 구성합니다. 기존 기록을 삭제하거나 테이블을 초기화하지 않습니다.
+SQL은 같은 프로젝트에서 다시 실행할 수 있습니다. 다이어리 전용 테이블·함수·정책과 `days27_private` 버킷을 구성합니다. 기존 기록을 삭제하거나 테이블을 초기화하지 않습니다.
 
-데이터는 `kind`로 종류를 구분하는 `diary_records`에 저장합니다. 금액·날짜·배열 형식은 클라이언트와 DB에서 검사하며, `owner_id`와 허용 목록을 RLS에서 함께 확인합니다. 수정 시 `revision`이 바뀌므로 다른 탭·기기의 변경 내용을 조용히 덮어쓰지 않습니다.
+데이터는 `kind`로 종류를 구분하는 `days27_records`에 저장합니다. 금액·날짜·배열 형식은 클라이언트와 DB에서 검사하며, `owner_id`와 허용 목록을 RLS에서 함께 확인합니다. 수정 시 `revision`이 바뀌므로 다른 탭·기기의 변경 내용을 조용히 덮어쓰지 않습니다.
 
 ## 3. 공개 설정 입력
 
-프로젝트의 Connect 또는 API Keys 화면에서 다음 값을 확인합니다.
+현재 `config.js`에는 다음 정보가 반영되어 있습니다.
 
-- Project URL: `https://프로젝트참조값.supabase.co`
-- Publishable key: `sb_publishable_`로 시작하는 공개용 키
-- Site URL: 실제 배포 주소. GitHub 프로젝트 Pages라면 저장소 이름과 마지막 `/`를 포함합니다.
+- Project URL: `https://aujvpcpjpgxghxmsheur.supabase.co`
+- Publishable key: 사용자가 제공한 공개 키가 등록됨
+- 파일 버킷: `days27_private`
+- Site URL: 빈 문자열. 현재 실행 중인 HTTP(S) 앱 주소에서 쿼리와 해시를 제거한 주소를 자동 사용
 
-앱의 설정 화면에서 입력하거나, `config.js`의 `url`, `key`, `siteUrl`에 입력합니다. 앱 설정에 입력한 값은 해당 브라우저에 저장되므로 모든 기기에 기본 적용하려면 `config.js`를 수정해 다시 배포합니다.
+실제 GitHub Pages 주소는 아직 지정되지 않았으므로 임의의 주소를 넣지 않았습니다. 사이트를 게시한 뒤 Supabase Auth의 Site URL과 허용 Redirect URL에 그 실제 주소를 등록하세요.
+
+URL과 키가 모두 있는 `config.js`는 새로고침 시 브라우저에 남아 있는 이전 프로젝트 설정보다 우선합니다. 연결 설정 화면의 변경은 현재 탭에 적용됩니다. 변경을 계속 사용하려면 화면의 `현재 설정 파일 내려받기`로 받은 파일을 배포 폴더의 `config.js`로 교체합니다. 배포 파일에 URL·키가 모두 설정되지 않았다면 브라우저에 저장한 연결 설정을 사용합니다.
 
 `secret`, `service_role`, DB 비밀번호, Google client secret, AI API 키는 `config.js`에 넣지 않습니다. 앱은 Supabase 비밀키 입력을 거부합니다. Publishable key 자체는 개인 자료를 열 수 있는 비밀번호가 아니며, 실제 접근은 로그인과 RLS로 제어합니다.
 
@@ -45,7 +48,7 @@ SQL은 같은 프로젝트에서 다시 실행할 수 있습니다. 다이어리
 4. Supabase Authentication의 URL Configuration에서 Site URL과 허용 Redirect URL에 실제 Pages 앱 주소를 등록합니다.
 5. 앱의 Google 로그인 버튼으로 한 번 로그인합니다.
 
-처음에는 계정 생성이 가능해야 본인 OAuth 계정이 등록됩니다. 이 시점에는 `diary_owners`가 비어 있어 앱 데이터 접근은 거부됩니다. 소유자 등록을 마친 뒤 일반 신규 가입을 차단합니다.
+처음에는 계정 생성이 가능해야 본인 OAuth 계정이 등록됩니다. 이 시점에는 `days27_owners`가 비어 있어 앱 데이터 접근은 거부됩니다. 이 다이어리 접근은 days27_owners 허용 목록으로 제한합니다. 다른 앱과 프로젝트를 공유하면 그 앱에 필요한 가입 설정을 유지합니다.
 
 앱은 PKCE 흐름을 사용합니다. 로그인 응답은 실제로 존재하는 앱 기본 문서 경로의 `?code=...`로 받고, 처리 후 코드를 주소에서 지웁니다. `/#/today` 같은 앱 내부 화면 경로와 로그인 callback 경로를 혼동하지 마세요.
 
@@ -57,7 +60,7 @@ SQL은 같은 프로젝트에서 다시 실행할 수 있습니다. 다이어리
 2. 그 계정의 User UID를 복사합니다.
 3. `supabase/owner.sql.example`의 `REPLACE_WITH_YOUR_AUTH_USER_UUID`를 복사한 UUID로 바꿉니다.
 4. 해당 SQL을 SQL Editor에서 실행합니다.
-5. Authentication 설정에서 `Allow new users to sign up`을 끄고 익명 로그인도 꺼둡니다.
+5. 이 다이어리 전용 프로젝트라면 소유자 등록 후 신규·익명 가입을 끌 수 있습니다. 다른 앱과 공유하는 프로젝트에서는 Auth가 공용이므로 다른 앱에 필요한 가입 설정을 유지합니다.
 6. 앱에서 다시 로그인하거나 새로고침합니다.
 
 허용 목록에는 본인의 계정 하나만 등록하는 것을 기본으로 합니다. 화면에 가입 버튼이 없어도 API를 통한 가입 가능 여부는 Supabase 설정에서 별도로 제어해야 합니다. 계정 변경 시에는 백업을 만든 뒤 새 UUID로 복원하고, 이전 소유자의 활성 상태를 명시적으로 해제합니다.
@@ -117,4 +120,12 @@ Google 대신 이메일 인증 코드를 사용할 수 있습니다. 이메일 �
 - [Storage 비공개 버킷](https://supabase.com/docs/guides/storage/buckets/fundamentals)
 - [백업 범위](https://supabase.com/docs/guides/platform/backups)
 
-패키지에는 실제 프로젝트 연결 정보가 들어 있지 않습니다. 로컬 저장과 파일 백업은 직접 검증할 수 있으며, 실제 Supabase 로그인과 RLS 접근 검수는 위 설정을 마친 사용자의 프로젝트에서 진행해야 합니다.
+패키지에는 제공한 공개 프로젝트 연결 정보가 등록되어 있습니다. 실제 Supabase 로그인과 RLS 접근 검수는 위 설정을 마친 프로젝트에서 진행해야 합니다. 이번 파일 수정 과정에서 서버에 로그인하거나 데이터를 읽고 쓰는 요청은 하지 않았습니다.
+
+## days27_ 접두어 적용
+
+테이블, 함수, 인덱스, 트리거, 정책과 명시적 제약 이름은 `days27_`로 시작합니다. 사진·첨부파일 버킷도 `days27_private`로 분리합니다. `auth.users`, `auth.uid()`, `storage.objects`, `storage.buckets`는 Supabase 공용 객체를 사용합니다.
+
+이 SQL은 같은 프로젝트에 새로운 `days27_*` 객체를 만듭니다. 기존 `diary_*` 테이블이나 `diary-private` 버킷을 이름 변경·복사·삭제하지 않습니다. 기존 데이터가 있다면 이전 앱에서 전체 백업을 내려받고, 새 SQL과 소유자 등록을 마친 업데이트 앱에서 가져오세요. DB 행만 옮기면 사진 원본이 새 버킷에 옮겨지지 않습니다.
+
+이번 업데이트는 브라우저의 기존 로컬 저장 이름과 백업 형식을 유지하므로 개인 로컬 기록과 이전 전체 백업을 계속 사용할 수 있습니다. SQL과 함께 업데이트한 `storage.js`와 `config.js`를 배포해야 새 테이블·버킷을 호출합니다.

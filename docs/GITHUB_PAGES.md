@@ -32,7 +32,7 @@
 ## Supabase 주소 연결
 
 1. Pages에서 표시되는 실제 게시 주소를 복사합니다.
-2. Supabase의 Auth Site URL과 Redirect URL, 앱의 `siteUrl`에 같은 기본 주소를 사용합니다.
+2. Supabase의 Auth Site URL과 Redirect URL에 실제 Pages 기본 주소를 등록합니다. 이번 앱의 `siteUrl`은 빈 값이므로 현재 실행 중인 HTTP(S) 기본 주소를 자동 사용합니다. 고정하려면 같은 주소를 `config.js`의 `siteUrl`에 넣습니다.
 3. 로그인 복귀 주소에는 `#/today` 같은 내부 화면 경로를 붙이지 않습니다.
 4. 저장소 이름이나 도메인을 바꾸면 Supabase의 URL 설정도 함께 바꿉니다.
 
